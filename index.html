@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Structural Engineering Calculator</title>
+    <!-- Link to External CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <h2>⚙️ StructCalc Pro</h2>
+                <span>Engineering Suite</span>
+            </div>
+            <div class="nav-section">
+                <p class="nav-label">CALCULATION MODULES</p>
+                <div class="nav-item active">Beam Analysis (UDL)</div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <header class="top-header">
+                <h1>Structural Calculations</h1>
+                <p>Simply Supported Beam under Uniform Distributed Load (UDL)</p>
+            </header>
+
+            <!-- Calculator Card -->
+            <section class="calc-card">
+                <div class="card-header">
+                    <h3>Beam Analysis Calculator</h3>
+                    <p>Enter structural parameters below to compute bending moment, shear force, and deflection.</p>
+                </div>
+
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label for="beamLength">Beam Length, L (m)</label>
+                        <input type="number" id="beamLength" placeholder="e.g., 6.0" step="any">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="udlLoad">Uniform Distributed Load, w (kN/m)</label>
+                        <input type="number" id="udlLoad" placeholder="e.g., 10" step="any">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="elasticModulus">Elastic Modulus, E (MPa)</label>
+                        <input type="number" id="elasticModulus" value="200000" step="any">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="momentInertia">Moment of Inertia, I (cm⁴)</label>
+                        <input type="number" id="momentInertia" placeholder="e.g., 8000" step="any">
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="button-group">
+                    <button type="button" class="btn-primary" onclick="calculateBeam()">Calculate</button>
+                    <button type="button" class="btn-secondary" onclick="resetFields()">Clear Inputs</button>
+                </div>
+
+                <!-- Output Display Area -->
+                <div id="resultBox" class="result-container">
+                    <p class="placeholder-text">Results will appear here after calculation.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Link to External JavaScript File -->
+    <script src="script.js"></script>
+</body>
+</html>
